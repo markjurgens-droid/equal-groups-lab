@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Equal Groups Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-labelledby="app-title">
+      <header class="topbar">
+        <div>
+          <p class="class-name">Mr. J's Grade 2</p>
+          <h1 id="app-title">Equal Groups Lab</h1>
+        </div>
+        <div class="round-status" aria-live="polite">
+          <span id="stars" aria-label="Stars earned">☆☆☆☆☆</span>
+          <strong id="round-count">Round 1</strong>
+        </div>
+      </header>
+
+      <section class="learning-goal" aria-label="Learning goal">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5 14.7 9l6.1.9-4.4 4.3 1 6.1L12 17.4l-5.4 2.9 1-6.1-4.4-4.3L9.3 9 12 3.5Z" />
+        </svg>
+        <span>Make equal groups. Press Check.</span>
+      </section>
+
+      <div class="celebration" id="celebration" aria-hidden="true"></div>
+
+      <div class="workspace">
+        <section class="lab-panel" aria-label="Build equal groups">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Build it</p>
+              <h2 id="challenge-title">Make 3 equal groups of 4</h2>
+              <p class="word-problem" id="word-problem">How many are there altogether?</p>
+            </div>
+            <button class="icon-button" id="speak-button" type="button" aria-label="Read challenge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10v4h4l5 4V6L8 10H4Z" />
+                <path d="M16 9c1.2 1.8 1.2 4.2 0 6" />
+                <path d="M18.7 6.8a8.2 8.2 0 0 1 0 10.4" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="control-grid">
+            <div class="stepper" aria-label="Groups">
+              <span id="group-label">Groups</span>
+              <div>
+                <button type="button" data-step="groups" data-delta="-1" aria-label="Less groups">−</button>
+                <strong id="group-value">3</strong>
+                <button type="button" data-step="groups" data-delta="1" aria-label="More groups">+</button>
+              </div>
+            </div>
+            <div class="equation-symbol" aria-hidden="true">x</div>
+            <div class="stepper" aria-label="In each group">
+              <span>In each group</span>
+              <div>
+                <button type="button" data-step="size" data-delta="-1" aria-label="Less in each group">−</button>
+                <strong id="size-value">4</strong>
+                <button type="button" data-step="size" data-delta="1" aria-label="More in each group">+</button>
+              </div>
+            </div>
+            <div class="equation-symbol" aria-hidden="true">=</div>
+            <div class="total-box" aria-label="Total objects">
+              <span>Total</span>
+              <strong id="total-value">12</strong>
+            </div>
+          </div>
+
+          <div class="group-stage" id="group-stage" aria-label="Equal groups display"></div>
+        </section>
+
+        <aside class="practice-panel" aria-label="Check panel">
+          <div class="actions">
+            <button class="primary-button" id="check-button" type="button">Check</button>
+            <button class="secondary-button" id="new-button" type="button">New round</button>
+          </div>
+
+          <div class="teacher-notes" aria-label="Progress">
+            <div>
+              <span>Correct</span>
+              <strong id="correct-count">0</strong>
+            </div>
+            <div id="try-again-box">
+              <span>Try again</span>
+              <strong id="try-count">0</strong>
+            </div>
+          </div>
+          <p class="screen-status" id="screen-status" aria-live="polite">Build the target, then press Check.</p>
+        </aside>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
