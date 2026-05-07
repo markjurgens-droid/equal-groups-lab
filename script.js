@@ -83,6 +83,12 @@ function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+function requestedPreviewPlace() {
+  const params = new URLSearchParams(window.location.search);
+  const place = params.get("preview");
+  return wordProblemTemplates.some((template) => template.place === place) ? place : null;
+}
+
 function targetTotal() {
   return state.targetGroups * state.targetSize;
 }
@@ -92,6 +98,11 @@ function builtTotal() {
 }
 
 function chooseTemplate() {
+  const previewPlace = requestedPreviewPlace();
+  if (previewPlace) {
+    return wordProblemTemplates.find((template) => template.place === previewPlace);
+  }
+
   return wordProblemTemplates[randomInt(0, wordProblemTemplates.length - 1)];
 }
 
@@ -121,6 +132,10 @@ function pluralGroupName(place) {
   return names[place] || "Groups";
 }
 
+function itemClassName(things) {
+  return things.replace(/\s+/g, "-");
+}
+
 function tuneDifficultyForNextRound(forceEasier = false) {
   if (forceEasier || state.recentMisses >= 3 || state.missesThisRound >= 2) {
     state.level = Math.max(0, state.level - 1);
@@ -138,9 +153,15 @@ function tuneDifficultyForNextRound(forceEasier = false) {
 function makeChallenge(forceEasier = false) {
   tuneDifficultyForNextRound(forceEasier);
 
+  const previewPlace = requestedPreviewPlace();
   const band = difficultyBands[state.level];
   let groups = randomInt(band.min, band.max);
   let size = randomInt(band.min, band.max);
+
+  if (previewPlace) {
+    groups = 3;
+    size = 4;
+  }
 
   if (state.level === 0 && Math.random() < 0.45) {
     groups = randomInt(1, 3);
@@ -177,12 +198,14 @@ function updateChallengeText() {
 function drawGroups() {
   els.stage.innerHTML = "";
   const total = builtTotal();
+  els.stage.dataset.place = state.targetPlace;
+  els.stage.dataset.things = itemClassName(state.targetThings);
   els.stage.classList.toggle("many-counters", total >= 36);
   els.stage.classList.toggle("max-counters", total >= 70);
 
   for (let group = 1; group <= state.groups; group += 1) {
     const basket = document.createElement("section");
-    basket.className = "group-basket";
+    basket.className = `group-basket ${state.targetPlace}`;
     basket.setAttribute("aria-label", `Group ${group} with ${state.size} ${state.targetThings}`);
 
     const label = document.createElement("h3");
@@ -194,7 +217,7 @@ function drawGroups() {
 
     for (let item = 0; item < state.size; item += 1) {
       const counter = document.createElement("span");
-      counter.className = "counter";
+      counter.className = `counter ${itemClassName(state.targetThings)}`;
       counter.style.animationDelay = `${Math.min(220, (group - 1) * 18 + item * 14)}ms`;
       counters.append(counter);
     }

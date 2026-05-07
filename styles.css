@@ -300,6 +300,7 @@ h2 {
 }
 
 .group-basket {
+  position: relative;
   display: grid;
   align-content: start;
   min-height: 152px;
@@ -307,9 +308,21 @@ h2 {
   border: 2px solid rgba(46, 125, 77, 0.22);
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.82);
+  overflow: hidden;
+}
+
+.group-basket::before,
+.group-basket::after,
+.counter::before,
+.counter::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
 }
 
 .group-basket h3 {
+  position: relative;
+  z-index: 1;
   margin: 0 0 8px;
   color: var(--leaf-deep);
   font-size: 0.9rem;
@@ -317,6 +330,8 @@ h2 {
 }
 
 .counters {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(auto-fit, 38px);
   gap: 10px;
@@ -365,6 +380,7 @@ h2 {
 }
 
 .counter {
+  position: relative;
   width: 38px;
   height: 38px;
   border: 2px solid rgba(38, 48, 61, 0.12);
@@ -373,6 +389,187 @@ h2 {
   box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12);
   transform: scale(1);
   animation: pop 220ms ease forwards;
+}
+
+.group-basket.pages {
+  border-color: #d8e3ee;
+  background:
+    linear-gradient(90deg, rgba(255, 125, 109, 0.28) 0 9px, transparent 10px),
+    repeating-linear-gradient(0deg, transparent 0 24px, rgba(36, 121, 175, 0.12) 25px),
+    #fffdf7;
+}
+
+.group-basket.pages::after {
+  inset: 10px 12px auto auto;
+  width: 30px;
+  height: 26px;
+  border-top: 2px solid rgba(36, 121, 175, 0.18);
+  border-right: 2px solid rgba(36, 121, 175, 0.18);
+  transform: skew(-8deg);
+}
+
+.counter.stickers {
+  border-color: rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+  background: var(--sun);
+  box-shadow: 0 3px 0 rgba(169, 118, 0, 0.22);
+  transform: rotate(-8deg) scale(1);
+}
+
+.counter.stickers:nth-child(3n) {
+  background: var(--coral);
+  border-radius: 50%;
+}
+
+.counter.stickers:nth-child(3n + 2) {
+  background: var(--leaf);
+  border-radius: 50% 50% 45% 45%;
+}
+
+.counter.stickers::before {
+  inset: 8px;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.group-basket.baskets {
+  align-content: end;
+  border-color: rgba(157, 103, 45, 0.28);
+  background: linear-gradient(180deg, #fffdf8 0 38%, #ffe6bd 39% 100%);
+}
+
+.group-basket.baskets::before {
+  left: 16%;
+  right: 16%;
+  bottom: 18px;
+  height: 58%;
+  border: 3px solid rgba(157, 103, 45, 0.58);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  background:
+    repeating-linear-gradient(90deg, rgba(157, 103, 45, 0.16) 0 12px, transparent 12px 24px),
+    rgba(255, 203, 126, 0.42);
+}
+
+.counter.books {
+  width: 26px;
+  height: 42px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sky-deep);
+  box-shadow: inset 5px 0 0 rgba(255, 255, 255, 0.28), 0 3px 0 rgba(28, 78, 115, 0.24);
+}
+
+.counter.books:nth-child(3n) {
+  background: var(--coral);
+}
+
+.counter.books:nth-child(3n + 2) {
+  background: var(--leaf);
+}
+
+.group-basket.cups {
+  align-content: center;
+  border-color: rgba(36, 121, 175, 0.25);
+  background: linear-gradient(180deg, #ffffff 0 30%, #eaf7fd 31% 100%);
+}
+
+.group-basket.cups::before {
+  left: 18%;
+  right: 18%;
+  bottom: 18px;
+  height: 58%;
+  border-radius: 0 0 22px 22px;
+  background: rgba(142, 215, 247, 0.42);
+  border: 3px solid rgba(36, 121, 175, 0.28);
+  border-top-width: 6px;
+}
+
+.counter.crayons {
+  width: 18px;
+  height: 48px;
+  border: 0;
+  border-radius: 9px 9px 4px 4px;
+  background: var(--coral);
+  box-shadow: inset 0 -10px 0 rgba(255, 255, 255, 0.28), 0 3px 0 rgba(28, 78, 115, 0.14);
+}
+
+.counter.crayons::before {
+  top: -8px;
+  left: 0;
+  border-right: 9px solid transparent;
+  border-left: 9px solid transparent;
+  border-bottom: 10px solid #f7deb0;
+}
+
+.counter.crayons:nth-child(3n) {
+  background: var(--sky-deep);
+}
+
+.counter.crayons:nth-child(3n + 2) {
+  background: var(--leaf);
+}
+
+.group-basket.trays {
+  align-content: center;
+  border-color: rgba(38, 48, 61, 0.14);
+  background: linear-gradient(180deg, #ffffff 0 35%, #edf3f5 36% 100%);
+}
+
+.group-basket.trays::before {
+  left: 12%;
+  right: 12%;
+  bottom: 18px;
+  height: 42%;
+  border-radius: 50%;
+  background: rgba(102, 115, 134, 0.16);
+  border: 3px solid rgba(102, 115, 134, 0.2);
+}
+
+.counter.counters {
+  border-radius: 50%;
+}
+
+.group-basket.towers {
+  align-content: end;
+  border-color: rgba(46, 125, 77, 0.24);
+  background: linear-gradient(180deg, #fffefa 0 32%, #effaf1 33% 100%);
+}
+
+.counter.blocks {
+  border-radius: 5px;
+  background: var(--leaf);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12);
+}
+
+.counter.blocks:nth-child(3n) {
+  background: var(--sun);
+}
+
+.counter.blocks:nth-child(3n + 2) {
+  background: var(--sky);
+}
+
+.group-basket.cards {
+  border-color: rgba(213, 77, 66, 0.22);
+  background:
+    radial-gradient(circle at 16% 20%, rgba(255, 216, 101, 0.36) 0 12px, transparent 13px),
+    linear-gradient(135deg, #fffdf7, #fff3ed);
+}
+
+.counter.paint-dots {
+  border: 0;
+  border-radius: 50% 45% 55% 48%;
+  background: var(--coral);
+  box-shadow: inset -5px -6px 0 rgba(0, 0, 0, 0.08);
+}
+
+.counter.paint-dots:nth-child(3n) {
+  background: var(--sky);
+}
+
+.counter.paint-dots:nth-child(3n + 2) {
+  background: var(--sun);
 }
 
 .counter:nth-child(3n + 2) {
